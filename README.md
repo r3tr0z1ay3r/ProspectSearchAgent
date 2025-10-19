@@ -35,7 +35,6 @@ Create a `.env` file:
 APOLLO_API_KEY=your_apollo_api_key_here
 ```
 
-Or use Replit Secrets to store your `APOLLO_API_KEY`.
 
 ### 4. Run the Agent
 

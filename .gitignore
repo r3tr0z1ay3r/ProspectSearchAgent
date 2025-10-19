@@ -22,9 +22,10 @@ wheels/
 
 # Virtual Environment
 .pythonlibs/
-venv/
+.venv/
 ENV/
 env/
+src/.venv
 
 # Environment variables
 .env
