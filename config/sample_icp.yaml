@@ -1,0 +1,54 @@
+# Sample ICP Configuration for ProspectSearchAgent
+# This configuration defines your Ideal Customer Profile for B2B prospect search
+
+ICP:
+  # Revenue range in USD
+  revenue_min: 20000000      # $20M
+  revenue_max: 200000000     # $200M
+  
+  # Target industries
+  industry:
+    - "B2B Software"
+    - "FinTech"
+    - "SaaS"
+    - "Financial Services"
+  
+  # Geographic focus
+  geography:
+    - "USA"
+    - "United States"
+  
+  # Employee count range
+  employee_count_min: 100
+  employee_count_max: 5000
+  
+  # Keywords to search for in company description or technologies
+  keywords:
+    - "AI"
+    - "data analytics"
+    - "automation"
+    - "machine learning"
+    - "artificial intelligence"
+  
+  # Technology stack (optional)
+  tech_stack:
+    - "Snowflake"
+    - "AWS"
+    - "Salesforce"
+  
+  # Target contact titles (optional)
+  contact_titles:
+    - "VP"
+    - "Director"
+    - "Head"
+    - "Chief"
+    - "Manager"
+    - "President"
+
+# Signals to look for (optional)
+Signals:
+  funding: true
+  hiring_data_roles: true
+  tech_stack:
+    - "Snowflake"
+    - "AWS"

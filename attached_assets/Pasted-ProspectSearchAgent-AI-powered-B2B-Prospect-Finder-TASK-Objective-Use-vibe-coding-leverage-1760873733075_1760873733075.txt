@@ -1,0 +1,202 @@
+ProspectSearchAgent (AI-powered B2B Prospect Finder) TASK:
+🎯 Objective
+Use vibe coding — leverage tools like Cursor, Claude, or similar AI coding assistants to write most of the code using AI. You should review, refine, and test the generated code to ensure it works as expected. We highly encourage this AI-assisted development approach.
+Design and implement an autonomous ProspectSearchAgent that automatically discovers B2B companies and contacts in the USA that match a given Ideal Customer Profile (ICP) using publicly available or free-trial APIs.
+The agent should:
+Take ICP parameters as input
+
+
+Query multiple data sources (like Clay, Apollo, Crunchbase, etc.)
+
+
+Fetch matching companies and contacts
+
+
+Return structured, deduplicated, and enriched results
+
+
+
+🧩 Example ICP Input
+ICP:
+  revenue_min: 20M
+  revenue_max: 200M
+  industry: ["B2B Software", "FinTech"]
+  geography: ["USA"]
+  employee_count_min: 100
+  keywords: ["AI", "data analytics", "automation", "machine learning"]
+Signals:
+  funding: true
+  hiring_data_roles: true
+  tech_stack: ["Snowflake", "AWS"]
+
+
+
+
+⚙️ Core Deliverables
+Python-based ProspectSearchAgent
+
+
+Input: ICP (YAML or JSON)
+
+
+Output: JSON array of matching company + contact objects
+
+
+Data Integration
+
+
+Query at least 2–3 free or trial APIs
+
+
+Fetch firmographics (revenue, industry, size)
+
+
+Fetch contacts (name, title, email, LinkedIn)
+
+
+Include at least one signal source (funding, hiring, or website activity)
+
+
+Merging & Deduplication
+
+
+Combine results from multiple APIs
+
+
+Remove duplicates (same company or email)
+
+
+Assign a simple confidence score
+
+
+Sample Output
+
+ [
+  {
+    "company_name": "DataIQ Inc",
+    "domain": "dataiq.com",
+    "revenue": 75_000_000,
+    "industry": "Software",
+    "funding_stage": "Series B",
+    "contacts": [
+      {
+        "name": "Sarah Green",
+        "title": "VP Data Science",
+        "email": "sarah@dataiq.com",
+        "linkedin": "linkedin.com/in/sarahgreen"
+      }
+    ],
+    "signals": {
+      "recent_hiring": true,
+      "new_funding": true
+    },
+    "source": ["Apollo", "Crunchbase"],
+    "confidence": 0.92
+  }
+]
+
+
+
+🧠 Suggested Tech Stack
+Function
+Recommended Tool / API
+Free Tier / Trial
+Notes
+Company & Contact Search
+Apollo.io API
+✅ Free developer account with 100 credits
+Rich company + contact data
+Company Discovery / Aggregation
+Clay API
+✅ Free for small workspace
+Combines multiple data sources
+Funding / Financials
+Crunchbase API
+✅ Free developer API (basic data)
+Use to fetch funding rounds
+Tech Stack Info
+BuiltWith API
+✅ Free trial up to 10 lookups
+Detects site technologies
+Hiring / Job Signals
+SerpAPI
+✅ Free 100 searches/month
+Scrape Google Jobs / LinkedIn job results
+Email Verification (optional)
+Hunter.io API
+✅ Free 25 searches/month
+For verifying emails
+Programming Language
+Python 3.10+
+Free
+Use asyncio for parallel API calls
+Framework (optional)
+LangChain or CrewAI
+Free
+For orchestration
+Data Storage
+CSV / SQLite / JSON file
+Free
+Store results for demo
+Version Control
+GitHub
+Free
+For code + readme submission
+
+
+🧮 High-Level Workflow
+flowchart LR
+  A[Input ICP Config] --> B[Query Apollo API]
+  A --> C[Query Crunchbase API]
+  A --> D[Query SerpAPI for Signals]
+  B --> E[Merge + Deduplicate]
+  C --> E
+  D --> E
+  E --> F[Assign Confidence Score]
+  F --> G[Output Structured JSON]
+
+
+🧠 Expected Steps
+Parse ICP
+
+
+Read from YAML or JSON config
+
+
+Construct filters for each API call
+
+
+Fetch Data
+
+
+Use free-tier APIs
+
+
+Handle pagination and rate limits gracefully
+
+
+Normalize Schema
+
+
+Convert all responses into a unified format
+
+
+Common fields: company_name, revenue, industry, employee_count, contacts, signals
+
+
+Deduplicate
+
+
+Use company domain or name similarity
+
+
+For contacts, use email as unique key
+
+
+Score & Output
+
+
+Assign a simple heuristic score
+
+ score = 0.4*industry_match + 0.3*funding_signal + 0.2*hiring_signal + 0.1*tech_match
+Save to JSON file.
